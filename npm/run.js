@@ -18,6 +18,18 @@ if (!packageName) {
   process.exit(1);
 }
 
+const signalNumbers = {
+  SIGHUP: 1,
+  SIGINT: 2,
+  SIGQUIT: 3,
+  SIGILL: 4,
+  SIGABRT: 6,
+  SIGFPE: 8,
+  SIGKILL: 9,
+  SIGSEGV: 11,
+  SIGTERM: 15,
+};
+
 function resolveBinary() {
   const localPath = path.join(__dirname, 'platforms', packageName.split('/').pop(), 'bin', 'tap');
   try {
@@ -44,6 +56,11 @@ const result = spawnSync(resolveBinary(), process.argv.slice(2), {
 if (result.error) {
   console.error(result.error.message);
   process.exit(1);
+}
+
+if (result.signal) {
+  console.error(`tap: platform binary terminated by ${result.signal}`);
+  process.exit(128 + (signalNumbers[result.signal] ?? 1));
 }
 
 process.exit(result.status ?? 1);

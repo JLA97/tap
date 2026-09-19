@@ -1,4 +1,4 @@
-import { execSync } from 'child_process';
+import { execFileSync, execSync } from 'child_process';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import path from 'path';
 
@@ -28,6 +28,12 @@ const targets = [
 
 const rootPackage = JSON.parse(readFileSync('package.json', 'utf8'));
 const version = rootPackage.version;
+const requiredBunVersion = '1.3.10';
+const bunVersion = execFileSync('bun', ['--version'], { encoding: 'utf8' }).trim();
+if (bunVersion !== requiredBunVersion) {
+  throw new Error(`TAP npm builds require Bun ${requiredBunVersion}; found ${bunVersion}`);
+}
+console.log(`using Bun ${bunVersion} for release build`);
 const platformsRoot = 'npm/platforms';
 const mainPackagePath = 'npm/package.json';
 const mainPackage = JSON.parse(readFileSync(mainPackagePath, 'utf8'));
@@ -51,6 +57,11 @@ for (const target of targets) {
     `bun build --compile --target=${target.bunTarget} bin/cli.js --outfile ${binaryPath}`,
     { stdio: 'inherit' }
   );
+
+  if (target.bunTarget === `bun-${process.platform}-${process.arch}`) {
+    console.log(`smoke testing ${target.packageName}...`);
+    execFileSync(binaryPath, ['version'], { stdio: 'inherit' });
+  }
 
   writeFileSync(path.join(packageRoot, 'package.json'), JSON.stringify({
     name: target.packageName,

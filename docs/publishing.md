@@ -3,6 +3,7 @@
 ## Prerequisites
 
 - Bun installed for cross-platform compilation.
+- Bun `1.3.10` is required for the current Darwin release build. Later Bun versions must be validated before changing this pin.
 - npm registry access for the `@leolee812` scope.
 - Logged in to the public registry:
 
@@ -64,6 +65,8 @@ npm/
 ```
 
 `npm/platforms/` is excluded from git and rebuilt for every publish.
+
+The build checks the Bun version and smoke-tests the platform binary matching the current host with `tap version`. This catches the macOS Darwin standalone-binary failure mode before publishing.
 
 ## Dry Run
 

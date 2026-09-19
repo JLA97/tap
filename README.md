@@ -88,6 +88,8 @@ npm install -g @leolee812/tap
 
 This installs a small wrapper package that automatically pulls in the prebuilt binary for your OS and CPU. No Bun or build step required.
 
+The wrapper preserves signal-based exits from the platform binary and reports the terminating signal, which makes native runtime failures diagnosable.
+
 Then initialize user-owned TAP files:
 
 ```bash

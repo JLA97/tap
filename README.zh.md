@@ -124,6 +124,8 @@ tap setup
 
 npm 包是一个轻量 wrapper，会自动拉取当前 OS/CPU 对应的预编译二进制文件。使用者不需要安装 Bun，也不需要本地构建。
 
+wrapper 会保留平台二进制被 signal 终止时的退出码，并打印终止信号，便于诊断原生运行时异常。
+
 `tap setup` 会创建：
 
 - `~/.tap/`
