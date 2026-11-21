@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 30
-- **Last Active**: 2026-05-16
+- **Total Sessions**: 31
+- **Last Active**: 2026-11-21
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~230 | Active |
+| `journal-1.md` | ~264 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 31 | 2026-11-21 | Release TAP 0.1.7 with headless browser recovery | `ca40ab5`, `2da541e` | `main` |
 | 30 | 2026-05-16 | 精简重写 TAP 长远规划文档 | `e760282` | `main` |
 | 29 | 2026-05-16 | Simplify TAP roadmap | `abee325`, `dacbf10` | `main` |
 | 28 | 2026-05-16 | TAP long-term positioning | `0c6537d`, `a2dac04`, `d289e40` | `main` |

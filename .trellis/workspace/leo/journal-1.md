@@ -228,3 +228,37 @@ README.md 恢复为英文默认，README.zh.md 为中文版本。
 **Date**: 2026-05-16
 
 TAP 长远规划文档三步迭代：(1) 更新定位反映 ownership 现实和 orchestration-layer 方向；(2) 精简重复定位语言，明确 production read-only / non-production acceptance 边界；(3) 最终从 297 行压缩至 95 行，核心叙事前置，战略判断以结论形式保留。
+
+
+## Session 31: Release TAP 0.1.7 with headless browser recovery
+
+**Date**: 2026-11-21
+**Task**: Release TAP 0.1.7 with headless browser recovery
+**Branch**: `main`
+
+### Summary
+
+Published 0.1.7 after upgrading the GitHub Actions runner to macOS 15. Confirmed all three platform tarball URLs and verified a fresh Apple Silicon npm install, the CLI version, and the headless recovery suggestion.
+
+### Main Changes
+
+- Detailed change bullets were not supplied; see the summary above.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `ca40ab5` | (see git log) |
+| `2da541e` | (see git log) |
+
+### Testing
+
+- Validation was not recorded for this session.
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
