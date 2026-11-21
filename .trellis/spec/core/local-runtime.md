@@ -59,11 +59,11 @@ Side commands must route in `src/cli.js` before adapter discovery and delegate a
 | `tap setup` runs without existing local state | Create TAP directories/config; do not install adapters |
 | `tap setup` runs with existing config | Keep config and report `written: false` |
 | `tap setup --force` runs with existing config | Overwrite config and report `written: true` |
-| `tap browser status` cannot reach CDP | Exit non-zero and print endpoint plus connection error |
+| `tap browser status` cannot reach CDP | Exit `4` and include the endpoint, connection error, and `tap browser start --headless` in the JSON response |
 | `tap browser start` cannot find Chrome | Exit non-zero and ask user to set `TAP_CHROME_PATH` |
 | `tap browser stop` when CDP is unreachable | Exit zero and report that agent Chrome was not running |
 | `tap browser restart` when CDP is unreachable | Exit zero if a new agent Chrome starts successfully |
-| `tap doctor` has any failed required check | Exit non-zero and print suggested next steps |
+| `tap doctor` has any failed required check | Exit non-zero and print suggested next steps, including `tap browser start --headless` for Chrome or CDP failures |
 
 ---
 

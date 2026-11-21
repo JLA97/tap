@@ -225,7 +225,7 @@ For management command schemas, pass only the command words shown by `tap schema
 | 1 | general_error | Unexpected failure | Inspect error; usually stop |
 | 2 | usage_error | Bad invocation, unknown option, missing required arg, unsupported format | Fix command |
 | 3 | config_error | Missing or invalid TAP setup | Run `tap setup` |
-| 4 | browser_error | Chrome/CDP unavailable | Run `tap browser status` / `tap browser start` |
+| 4 | browser_error | Chrome/CDP unavailable | Run `tap browser status`, then `tap browser start --headless` if CDP is unreachable |
 | 5 | upstream_error | Network or remote API failure | Retry if `retryable: true` |
 | 6 | adapter_contract_error / adapter_load_error | Adapter output schema invalid, or adapter file cannot be loaded | Fix adapter `output.fields`, JavaScript syntax, or module export |
 
@@ -735,7 +735,7 @@ Adapters using `navigate`, `evaluate`, `browserFetch`, or `intercept` require a 
 
 ```bash
 tap setup
-tap browser start
+tap browser start --headless
 tap doctor
 ```
 

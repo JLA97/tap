@@ -77,10 +77,14 @@ fail(error.message, { code: 'setup_error', exitCode: EXIT_CONFIG });
 
 ### Browser errors (exit 4)
 
-CDP unreachable, Chrome not found. Include a suggestion to start the browser.
+For an unreachable CDP endpoint, suggest starting headless Chrome. If Chrome is missing, direct the user to `TAP_CHROME_PATH`.
 
 ```js
-fail(error.message, { code: 'cdp_unreachable', exitCode: EXIT_BROWSER, suggestion: 'Run: tap browser start' });
+fail(error.message, {
+  code: 'cdp_unreachable',
+  exitCode: EXIT_BROWSER,
+  suggestion: `Run: ${HEADLESS_BROWSER_START_COMMAND}`,
+});
 ```
 
 ### Upstream errors (exit 5)

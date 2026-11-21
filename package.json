@@ -1,6 +1,6 @@
 {
   "name": "tap",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "type": "module",
   "bin": {
     "tap": "bin/cli.js"

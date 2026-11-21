@@ -6,6 +6,7 @@ import { printOutput, validateJsonOutputSchema } from './output.js';
 import { installSkill, skillHelp } from './skills.js';
 import { runSetup, setupHelp } from './setup.js';
 import {
+  HEADLESS_BROWSER_START_COMMAND,
   browserHelp,
   restartBrowser,
   browserStatus,
@@ -238,7 +239,7 @@ async function runBrowserCommand(tokens) {
         fail(`Unknown argument: ${rest[0]}\n\n${browserHelp('status')}`, { code: 'unknown_argument', exitCode: EXIT_USAGE });
       const status = await browserStatus();
       const output = !status.ok
-        ? { ...status, suggestions: ['tap browser start'] }
+        ? { ...status, suggestions: [HEADLESS_BROWSER_START_COMMAND] }
         : status;
       console.log(JSON.stringify(output, null, 2));
       process.exit(status.ok ? 0 : EXIT_BROWSER);
@@ -587,7 +588,11 @@ export async function runCli(argv = process.argv.slice(2)) {
       try {
         ({ session, targetId, base } = await openSession());
       } catch (error) {
-        fail(error.message, { code: 'cdp_unreachable', exitCode: EXIT_BROWSER, suggestion: 'Run: tap browser start' });
+        fail(error.message, {
+          code: 'cdp_unreachable',
+          exitCode: EXIT_BROWSER,
+          suggestion: `Run: ${HEADLESS_BROWSER_START_COMMAND}`,
+        });
       }
     }
     const result = await executePipeline(adapter.pipeline, args, session);

@@ -584,7 +584,7 @@ CLI 失败会在 stderr 输出 JSON：
 | 1 | general_error | 意外错误 | 检查错误，通常应停止 |
 | 2 | usage_error | 调用错误、未知选项、缺少必需参数、不支持的格式 | 修正命令 |
 | 3 | config_error | TAP 配置缺失或无效 | 运行 `tap setup` |
-| 4 | browser_error | Chrome/CDP 不可用 | 运行 `tap browser status` 或 `tap browser start` |
+| 4 | browser_error | Chrome/CDP 不可用 | 运行 `tap browser status`，如果 CDP 无法连接，再运行 `tap browser start --headless` |
 | 5 | upstream_error | 网络或远程 API 失败 | `retryable: true` 时可重试 |
 | 6 | adapter_contract_error / adapter_load_error | 适配器输出 schema 无效，或适配器文件无法加载 | 修复适配器 |
 
@@ -631,7 +631,7 @@ Help 命令有意输出人类可读文本，不输出 JSON。
 
 ```bash
 tap setup
-tap browser start
+tap browser start --headless
 tap doctor
 ```
 

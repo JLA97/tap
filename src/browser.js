@@ -5,6 +5,8 @@ import { homedir } from 'node:os';
 import { closeBrowser, cdpVersion } from './cdp.js';
 import { DEFAULT_CDP_ENDPOINT, configuredCdpEndpoint, configuredChromeProfile, readConfig } from './config.js';
 
+export const HEADLESS_BROWSER_START_COMMAND = 'tap browser start --headless';
+
 function chromeCandidates() {
   return [
     process.env.TAP_CHROME_PATH,
@@ -191,7 +193,7 @@ export function formatBrowserStatus(status) {
     `Error: ${status.error}`,
     '',
     'Try:',
-    '  tap browser start',
+    `  ${HEADLESS_BROWSER_START_COMMAND}`,
   ].join('\n');
 }
 
