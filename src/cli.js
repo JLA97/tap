@@ -6,7 +6,7 @@ import { printOutput, validateJsonOutputSchema } from './output.js';
 import { installSkill, skillHelp } from './skills.js';
 import { runSetup, setupHelp } from './setup.js';
 import {
-  HEADLESS_BROWSER_START_COMMAND,
+  BROWSER_START_COMMAND,
   browserHelp,
   restartBrowser,
   browserStatus,
@@ -228,6 +228,18 @@ function runSetupCommand(tokens) {
   process.exit(0);
 }
 
+function parseBrowserLaunchFlags(rest, command) {
+  const options = parseBooleanFlags(rest, ['headed', 'headless'], browserHelp(command));
+  if (options.headed && options.headless) {
+    fail('Conflicting options: --headed and --headless cannot be used together.', {
+      code: 'conflicting_options',
+      exitCode: EXIT_USAGE,
+      suggestion: `Use tap browser ${command} for headless mode, or tap browser ${command} --headed for a visible window.`,
+    });
+  }
+  return options;
+}
+
 async function runBrowserCommand(tokens) {
   const [command, ...rest] = tokens;
   if (!command || isHelpToken(command)) printHelp(browserHelp());
@@ -239,14 +251,14 @@ async function runBrowserCommand(tokens) {
         fail(`Unknown argument: ${rest[0]}\n\n${browserHelp('status')}`, { code: 'unknown_argument', exitCode: EXIT_USAGE });
       const status = await browserStatus();
       const output = !status.ok
-        ? { ...status, suggestions: [HEADLESS_BROWSER_START_COMMAND] }
+        ? { ...status, suggestions: [BROWSER_START_COMMAND] }
         : status;
       console.log(JSON.stringify(output, null, 2));
       process.exit(status.ok ? 0 : EXIT_BROWSER);
     }
 
     if (command === 'start') {
-      const options = parseBooleanFlags(rest, ['headless', 'foreground'], browserHelp('start'));
+      const options = parseBrowserLaunchFlags(rest, 'start');
       const result = await startBrowser(options);
       console.log(JSON.stringify(result, null, 2));
       process.exit(0);
@@ -261,7 +273,7 @@ async function runBrowserCommand(tokens) {
     }
 
     if (command === 'restart') {
-      const options = parseBooleanFlags(rest, ['headless', 'foreground'], browserHelp('restart'));
+      const options = parseBrowserLaunchFlags(rest, 'restart');
       const result = await restartBrowser(options);
       console.log(JSON.stringify(result, null, 2));
       process.exit(0);
@@ -591,7 +603,7 @@ export async function runCli(argv = process.argv.slice(2)) {
         fail(error.message, {
           code: 'cdp_unreachable',
           exitCode: EXIT_BROWSER,
-          suggestion: `Run: ${HEADLESS_BROWSER_START_COMMAND}`,
+          suggestion: `Run: ${BROWSER_START_COMMAND}`,
         });
       }
     }

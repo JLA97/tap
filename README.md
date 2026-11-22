@@ -225,7 +225,7 @@ For management command schemas, pass only the command words shown by `tap schema
 | 1 | general_error | Unexpected failure | Inspect error; usually stop |
 | 2 | usage_error | Bad invocation, unknown option, missing required arg, unsupported format | Fix command |
 | 3 | config_error | Missing or invalid TAP setup | Run `tap setup` |
-| 4 | browser_error | Chrome/CDP unavailable | Run `tap browser status`, then `tap browser start --headless` if CDP is unreachable |
+| 4 | browser_error | Chrome/CDP unavailable | Run `tap browser status`, then `tap browser start` if CDP is unreachable |
 | 5 | upstream_error | Network or remote API failure | Retry if `retryable: true` |
 | 6 | adapter_contract_error / adapter_load_error | Adapter output schema invalid, or adapter file cannot be loaded | Fix adapter `output.fields`, JavaScript syntax, or module export |
 
@@ -735,11 +735,11 @@ Adapters using `navigate`, `evaluate`, `browserFetch`, or `intercept` require a 
 
 ```bash
 tap setup
-tap browser start --headless
+tap browser start
 tap doctor
 ```
 
-`tap browser start` uses a dedicated automation profile (`~/.chrome-automation-profile` by default) so agent browsing is separate from your daily Chrome profile. Headed Chrome starts minimized by default; use `tap browser start --foreground` if you want the window opened normally, or `tap browser start --headless` for a fully hidden browser. If agent Chrome starts receiving normal system links after your daily Chrome restarts, start daily Chrome first and then run `tap browser restart`. Log into target sites inside this agent Chrome profile only when an adapter needs login state. TAP auto-detects whether an adapter needs the browser by scanning its pipeline steps. A background tab is opened per run where Chrome supports it and closed when done.
+`tap browser start` and `tap browser restart` use a dedicated automation profile (`~/.chrome-automation-profile` by default) so agent browsing is separate from your daily Chrome profile, and launch Chrome headless by default. Use `tap browser start --headed` when you need a visible window to log into target sites or debug pages (if headless Chrome is already running, use `tap browser restart --headed`, then `tap browser restart` to return to headless mode). `--headless` remains accepted as an explicit backward-compatible flag. Log into target sites inside this agent Chrome profile only when an adapter needs login state. TAP auto-detects whether an adapter needs the browser by scanning its pipeline steps. A background tab is opened per run where Chrome supports it and closed when done.
 
 ---
 
@@ -763,7 +763,7 @@ tap skill install codex --target ~/.codex/skills
 tap skill install claude-code --force
 ```
 
-For browser-based adapters (patterns that need login state), launch Chrome with remote debugging and log in to any target sites before running the skill:
+For browser-based adapters (patterns that need login state), launch a visible agent Chrome window with `tap browser start --headed` (or `tap browser restart --headed` if headless Chrome is already running) and log in to any target sites before running the skill. You can also launch Chrome manually with remote debugging:
 
 ```bash
 # macOS

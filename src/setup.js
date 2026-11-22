@@ -1,5 +1,5 @@
 import { mkdirSync } from 'node:fs';
-import { HEADLESS_BROWSER_START_COMMAND } from './browser.js';
+import { BROWSER_START_COMMAND } from './browser.js';
 import { logsDir, tapDir, userAdaptersDir, writeDefaultConfig } from './config.js';
 
 export function setupHelp() {
@@ -46,6 +46,6 @@ export function formatSetupResult(result) {
     `Adapters: ${result.adaptersTarget}`,
   ];
 
-  lines.push('', 'Next:', '  tap doctor', `  ${HEADLESS_BROWSER_START_COMMAND}`);
+  lines.push('', 'Next:', '  tap doctor', `  ${BROWSER_START_COMMAND}`);
   return lines.join('\n');
 }

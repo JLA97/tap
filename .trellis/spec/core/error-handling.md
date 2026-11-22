@@ -77,13 +77,13 @@ fail(error.message, { code: 'setup_error', exitCode: EXIT_CONFIG });
 
 ### Browser errors (exit 4)
 
-For an unreachable CDP endpoint, suggest starting headless Chrome. If Chrome is missing, direct the user to `TAP_CHROME_PATH`.
+For an unreachable CDP endpoint, suggest starting agent Chrome with `BROWSER_START_COMMAND` (`tap browser start`, which runs headless by default). If Chrome is missing, direct the user to `TAP_CHROME_PATH`.
 
 ```js
 fail(error.message, {
   code: 'cdp_unreachable',
   exitCode: EXIT_BROWSER,
-  suggestion: `Run: ${HEADLESS_BROWSER_START_COMMAND}`,
+  suggestion: `Run: ${BROWSER_START_COMMAND}`,
 });
 ```
 

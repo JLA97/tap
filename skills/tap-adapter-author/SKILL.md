@@ -11,7 +11,7 @@ compatibility: Requires installed tap CLI, chrome-devtools tool access for recon
 
 TAP 适配器是纯声明式的——没有自定义函数，只有 pipeline 步骤。
 
-开始前，先简短提醒用户本 workflow 需要：已安装可运行的 `tap` CLI；可用于侦察的 `chrome-devtools` 工具访问；当目标站点需要浏览器或登录态时，有可用的 `tap browser start` 浏览器会话；并且当前环境能访问目标站点和候选端点。
+开始前，先简短提醒用户本 workflow 需要：已安装可运行的 `tap` CLI；可用于侦察的 `chrome-devtools` 工具访问；当目标站点需要浏览器或登录态时，有可用的 `tap browser start` 浏览器会话（默认无头；如需人工登录站点，先用 `tap browser start --headed` 或 `tap browser restart --headed` 打开可见窗口）；并且当前环境能访问目标站点和候选端点。
 
 ---
 
@@ -66,7 +66,7 @@ DONE
 [ ] 0. 提醒运行依赖
        [ ] 简短提醒用户：需要已安装可运行的 tap CLI
        [ ] 需要 chrome-devtools 工具访问来做页面和 Network 侦察
-       [ ] 目标站点需要浏览器或登录态时，需要可用的 tap browser start 浏览器会话
+       [ ] 目标站点需要浏览器或登录态时，需要可用的 tap browser start 浏览器会话（如需人工登录，使用 tap browser start --headed 或 tap browser restart --headed）
        [ ] 需要能访问目标站点和候选 endpoint 的网络
 
 [ ] 1. 明确目标
@@ -210,7 +210,7 @@ DONE
 - `output.fields` 是 JSON 输出契约，必须由用户确认后写入；不要从字段名或样例值静默猜最终 schema
 - JSON 输出只包含 `output.fields` 声明的字段；未声明字段会被 runtime 丢弃
 - `columns` 只决定表格列顺序，必须与 schema/map 输出字段对齐
-- 需要浏览器的适配器（Pattern B/D/E/F，以及使用 `browserFetch` 的 Pattern C）要求有可用的 `tap browser start` 浏览器会话
+- 需要浏览器的适配器（Pattern B/D/E/F，以及使用 `browserFetch` 的 Pattern C）要求有可用的 `tap browser start` 浏览器会话（默认无头；需要人工登录时用 `--headed` 或 `tap browser restart --headed`）
 - 适配器路径：`~/.tap/adapters/<site>/<command>.js`（`<site>` 通常是域名主体，如 `bilibili`、`linuxdo`）
 - 调试过程中的临时 JSON 文件只落在 `/tmp/`，不要留在项目目录
 

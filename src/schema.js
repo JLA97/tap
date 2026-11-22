@@ -16,10 +16,10 @@ const MANAGEMENT_COMMANDS = {
     args: [],
   },
   'browser start': {
-    description: 'Start the Chrome browser for automation.',
+    description: 'Start the Chrome browser for automation (headless by default).',
     args: [
-      { name: 'headless', type: 'boolean', description: 'Run Chrome in headless mode.' },
-      { name: 'foreground', type: 'boolean', description: 'Run Chrome in a visible window.' },
+      { name: 'headed', type: 'boolean', description: 'Run Chrome in a visible window for login or debugging.' },
+      { name: 'headless', type: 'boolean', description: 'Run Chrome in headless mode (default; accepted for compatibility).' },
     ],
   },
   'browser stop': {
@@ -27,10 +27,10 @@ const MANAGEMENT_COMMANDS = {
     args: [],
   },
   'browser restart': {
-    description: 'Restart the Chrome browser for automation.',
+    description: 'Restart the Chrome browser for automation (headless by default).',
     args: [
-      { name: 'headless', type: 'boolean', description: 'Run Chrome in headless mode after restart.' },
-      { name: 'foreground', type: 'boolean', description: 'Run Chrome in a visible window after restart.' },
+      { name: 'headed', type: 'boolean', description: 'Run Chrome in a visible window after restart.' },
+      { name: 'headless', type: 'boolean', description: 'Run Chrome in headless mode after restart (default; accepted for compatibility).' },
     ],
   },
   setup: {

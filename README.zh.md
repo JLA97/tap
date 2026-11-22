@@ -435,10 +435,10 @@ tap baoyu articles \
 
 ### 6.6 Reddit
 
-Reddit 适配器使用浏览器会话。首次使用前建议启动 Agent Chrome，并在该 profile 中完成 Reddit 登录：
+Reddit 适配器使用浏览器会话。首次使用前建议以有头模式启动 Agent Chrome（若已在后台运行则用 `tap browser restart --headed`），并在该 profile 中完成 Reddit 登录：
 
 ```bash
-tap browser start --foreground
+tap browser start --headed
 tap doctor
 ```
 
@@ -468,10 +468,10 @@ tap reddit thread \
 
 ### 6.7 X / Twitter
 
-X 适配器使用浏览器会话。首次使用前启动 Agent Chrome，并在该 profile 中登录 X：
+X 适配器使用浏览器会话。首次使用前以有头模式启动 Agent Chrome（若已在后台运行则用 `tap browser restart --headed`），并在该 profile 中登录 X：
 
 ```bash
-tap browser start --foreground
+tap browser start --headed
 tap doctor
 ```
 
@@ -584,7 +584,7 @@ CLI 失败会在 stderr 输出 JSON：
 | 1 | general_error | 意外错误 | 检查错误，通常应停止 |
 | 2 | usage_error | 调用错误、未知选项、缺少必需参数、不支持的格式 | 修正命令 |
 | 3 | config_error | TAP 配置缺失或无效 | 运行 `tap setup` |
-| 4 | browser_error | Chrome/CDP 不可用 | 运行 `tap browser status`，如果 CDP 无法连接，再运行 `tap browser start --headless` |
+| 4 | browser_error | Chrome/CDP 不可用 | 运行 `tap browser status`，如果 CDP 无法连接，再运行 `tap browser start` |
 | 5 | upstream_error | 网络或远程 API 失败 | `retryable: true` 时可重试 |
 | 6 | adapter_contract_error / adapter_load_error | 适配器输出 schema 无效，或适配器文件无法加载 | 修复适配器 |
 
@@ -631,7 +631,7 @@ Help 命令有意输出人类可读文本，不输出 JSON。
 
 ```bash
 tap setup
-tap browser start --headless
+tap browser start
 tap doctor
 ```
 
@@ -640,17 +640,17 @@ tap doctor
 ```bash
 tap browser status
 tap browser start
-tap browser start --foreground
+tap browser start --headed
 tap browser start --headless
 tap browser stop
 tap browser restart
-tap browser restart --foreground
+tap browser restart --headed
 tap browser restart --headless
 ```
 
-`tap browser start` 默认使用专用自动化 profile（`~/.chrome-automation-profile`），有头 Chrome 默认最小化启动以减少抢焦点。使用 `--foreground` 可正常打开窗口，使用 `--headless` 可隐藏浏览器。
+`tap browser start` 和 `tap browser restart` 默认使用专用自动化 profile（`~/.chrome-automation-profile`）并以无头模式（`--headless=new`）启动，避免打断桌面或抢焦点；`--headless` 仍作为显式兼容参数保留。需要登录目标站点或调试页面时，使用 `--headed` 打开可见窗口（若后台已有运行中的无头实例，使用 `tap browser restart --headed` 切换，登录完成后可再运行 `tap browser restart` 切回无头模式）。
 
-如果日常 Chrome 重启后，Agent Chrome 开始接收系统外链，先启动日常 Chrome，再运行：
+如果以有头模式运行时遇到系统外链误跳到 Agent Chrome，先启动日常 Chrome，再运行：
 
 ```bash
 tap browser restart
@@ -1136,10 +1136,10 @@ tap skill install claude-code --force
 
 ### 13.2 浏览器登录准备
 
-需要登录态的浏览器适配器，在使用 skill 前先启动 Agent Chrome 并登录目标站点：
+需要登录态的浏览器适配器，在使用 skill 前先以有头模式启动 Agent Chrome 并登录目标站点（若后台已有无头实例，改用 `tap browser restart --headed`）：
 
 ```bash
-tap browser start --foreground
+tap browser start --headed
 ```
 
 也可以手动启动 Chrome：

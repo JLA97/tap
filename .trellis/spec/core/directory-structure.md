@@ -63,10 +63,10 @@ Current side-command families:
 ```bash
 tap skill install <claude-code|codex> [--target dir] [--force]
 tap setup [--force]
-tap browser start [--headless] [--foreground]
+tap browser start [--headed] [--headless]
 tap browser status
 tap browser stop
-tap browser restart [--headless] [--foreground]
+tap browser restart [--headed] [--headless]
 tap doctor
 tap adapter install <source> [--force]
 tap adapter list

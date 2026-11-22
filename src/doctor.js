@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { HEADLESS_BROWSER_START_COMMAND, browserStatus, findChrome } from './browser.js';
+import { BROWSER_START_COMMAND, browserStatus, findChrome } from './browser.js';
 import { configPath, logsDir, readConfig, tapDir, userAdaptersDir } from './config.js';
 
 function check(label, ok, detail = '') {
@@ -46,7 +46,7 @@ export async function runDoctor() {
     if (failed.some(c => /directory|config|tap|adapter|bundled/i.test(c.label)))
       suggestions.push('tap setup');
     if (failed.some(c => /chrome|cdp/i.test(c.label)))
-      suggestions.push(HEADLESS_BROWSER_START_COMMAND);
+      suggestions.push(BROWSER_START_COMMAND);
   }
 
   return { ok, checks, suggestions };

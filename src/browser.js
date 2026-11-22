@@ -5,7 +5,7 @@ import { homedir } from 'node:os';
 import { closeBrowser, cdpVersion } from './cdp.js';
 import { DEFAULT_CDP_ENDPOINT, configuredCdpEndpoint, configuredChromeProfile, readConfig } from './config.js';
 
-export const HEADLESS_BROWSER_START_COMMAND = 'tap browser start --headless';
+export const BROWSER_START_COMMAND = 'tap browser start';
 
 function chromeCandidates() {
   return [
@@ -27,14 +27,14 @@ export function findChrome() {
 export function browserHelp(command) {
   if (command === 'start') {
     return [
-      'Usage: tap browser start [--headless] [--foreground]',
+      'Usage: tap browser start [--headed] [--headless]',
       '',
       'Starts an agent Chrome with remote debugging enabled.',
-      'Headed Chrome starts minimized by default to reduce focus stealing.',
+      'Runs Chrome headless by default to avoid interrupting your desktop.',
       '',
       'Options:',
-      '  --headless     Run Chrome without a visible window',
-      '  --foreground   Start headed Chrome normally instead of minimized',
+      '  --headed       Run Chrome in a visible window for login or debugging',
+      '  --headless     Run Chrome without a visible window (default)',
     ].join('\n');
   }
 
@@ -56,14 +56,14 @@ export function browserHelp(command) {
 
   if (command === 'restart') {
     return [
-      'Usage: tap browser restart [--headless] [--foreground]',
+      'Usage: tap browser restart [--headed] [--headless]',
       '',
       'Restarts the agent Chrome with remote debugging enabled.',
-      'Useful when the agent Chrome starts receiving normal system links.',
+      'Runs Chrome headless by default; use --headed to switch to a visible window.',
       '',
       'Options:',
-      '  --headless     Run Chrome without a visible window after restart',
-      '  --foreground   Start headed Chrome normally instead of minimized',
+      '  --headed       Run Chrome in a visible window after restart',
+      '  --headless     Run Chrome without a visible window after restart (default)',
     ].join('\n');
   }
 
@@ -99,8 +99,18 @@ function portFromEndpoint(endpoint) {
 }
 
 export async function startBrowser(options = {}) {
+  const headed = Boolean(options.headed);
+  const headless = !headed;
   const current = await browserStatus();
-  if (current.ok) return { alreadyRunning: true, ...current };
+  if (current.ok) {
+    return headed
+      ? {
+          alreadyRunning: true,
+          ...current,
+          suggestion: 'Agent Chrome is already running. Run: tap browser restart --headed to open a visible window.',
+        }
+      : { alreadyRunning: true, ...current };
+  }
 
   const chrome = findChrome();
   if (!chrome) {
@@ -119,10 +129,8 @@ export async function startBrowser(options = {}) {
     '--no-default-browser-check',
   ];
 
-  if (options.headless) {
+  if (headless) {
     args.push('--headless=new');
-  } else if (!options.foreground) {
-    args.push('--start-minimized');
   }
 
   const child = spawn(chrome, args, {
@@ -136,8 +144,7 @@ export async function startBrowser(options = {}) {
     endpoint,
     chrome,
     profile,
-    minimized: !options.headless && !options.foreground,
-    headless: Boolean(options.headless),
+    headless,
     configuredProfile: config.chromeProfile,
   };
 }
@@ -193,19 +200,22 @@ export function formatBrowserStatus(status) {
     `Error: ${status.error}`,
     '',
     'Try:',
-    `  ${HEADLESS_BROWSER_START_COMMAND}`,
+    `  ${BROWSER_START_COMMAND}`,
   ].join('\n');
 }
 
 export function formatBrowserStart(result) {
-  if (result.alreadyRunning) return formatBrowserStatus(result);
+  if (result.alreadyRunning) {
+    const base = formatBrowserStatus(result);
+    return result.suggestion ? `${base}\n\n${result.suggestion}` : base;
+  }
 
   return [
     'Agent Chrome started.',
     `Endpoint: ${result.endpoint}`,
     `Chrome: ${result.chrome}`,
     `Profile: ${result.profile}`,
-    `Mode: ${result.headless ? 'headless' : result.minimized ? 'headed minimized' : 'headed foreground'}`,
+    `Mode: ${result.headless ? 'headless' : 'headed'}`,
   ].join('\n');
 }
 
