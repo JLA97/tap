@@ -262,3 +262,36 @@ Published 0.1.7 after upgrading the GitHub Actions runner to macOS 15. Confirmed
 ### Next Steps
 
 - None - task complete
+
+
+## Session 32: Default browser start to headless and release 0.1.8
+
+**Date**: 2026-11-22
+**Task**: Default browser start to headless and release 0.1.8
+**Branch**: `main`
+
+### Summary
+
+Made tap browser start and restart default to headless mode with an explicit --headed option, removed --foreground and minimized mode, simplified recovery suggestions to tap browser start, aligned docs/skill/specs, published 0.1.8 via GitHub Actions, and verified fresh npm install.
+
+### Main Changes
+
+- Detailed change bullets were not supplied; see the summary above.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `bcba53c` | (see git log) |
+
+### Testing
+
+- Validation was not recorded for this session.
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
